@@ -1,0 +1,45 @@
+name: correctness
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install --no-deps --no-build-isolation -e .
+      - run: ruff check .
+      - run: pytest -q
+      - run: python examples/dispatch.py
+      - run: python examples/commercial.py
+  historical:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-lock.txt
+      - run: python -m pip install --no-deps --no-build-isolation -e .
+      - uses: actions/cache@v4
+        with:
+          path: data/long
+          key: de-lu-hourly-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: de-lu-hourly-v1-
+      - run: python examples/multiyear.py --download
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: multiyear-results
+          if-no-files-found: warn
+          path: |
+            results/multiyear/
+            data/long/
