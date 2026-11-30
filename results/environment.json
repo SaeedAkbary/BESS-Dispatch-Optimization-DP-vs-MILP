@@ -1,0 +1,33 @@
+{
+  "battery": {
+    "capacity": 10,
+    "power": 5,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "hourly_loss": 0.001,
+    "throughput_cost": 0.1
+  },
+  "python": "3.12.14",
+  "platform": "Windows 11",
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.2.3"
+  },
+  "input_sha256": "80aea39a8e8569170e6e9cf74017de524e8c7bdda9a8332149d849a4e4598f32",
+  "dp_states": 101,
+  "forecast_availability_delay_hours": 24,
+  "splits": {
+    "development": [
+      "2024-03-27T00:00Z",
+      "2024-03-30T00:00Z"
+    ],
+    "held_out": [
+      "2024-03-30T00:00Z",
+      "2024-04-07T00:00Z"
+    ]
+  },
+  "terminal": "50% capacity at each UTC midnight",
+  "tuning": "none",
+  "interpretation": "stylized price-taking economic replay, not executable market trading"
+}

@@ -1,0 +1,3 @@
+# Recorded extended benchmark
+
+`summary.csv` preserves all 60 configuration summaries printed by [GitHub Actions run 46524925821](https://github.com/SaeedAkbare/BESS-Arbitrage-Benchmark/actions/runs/46524925821), job 142223288601. Each configuration completed 20 measured repetitions. The two smoke-test configurations are excluded. Values are transcribed programmatically from the JSON job logs without rounding. Raw individual repetitions and environment metadata are not included in this archive; see the original workflow artifact while available. Reproduce on Linux with `python examples/extended_benchmark.py --output /tmp/extended-benchmark`.

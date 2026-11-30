@@ -1,0 +1,15 @@
+{
+  "source": "Fraunhofer ISE Energy-Charts / Bundesnetzagentur SMARD",
+  "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=1711238400&end=1712448000",
+  "market": "DE-LU day-ahead",
+  "timezone": "UTC",
+  "market_timezone": "Europe/Berlin",
+  "unit": "EUR / MWh",
+  "license_info": "CC BY 4.0 (creativecommons.org/licenses/by/4.0) from Bundesnetzagentur | SMARD.de",
+  "start": "2024-03-24T00:00Z",
+  "end_exclusive": "2024-04-07T00:00Z",
+  "retrieved_at": "2026-11-25T14:26:44.632995+00:00",
+  "rows": 336,
+  "raw_sha256": "3121e0f0473a34c1320144dd2aaf6928717dab9441c9cafe736163dd3dec5c3b",
+  "transformation": "UTC half-open filter; explicit historical hourly intervals; no imputation"
+}
